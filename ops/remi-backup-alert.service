@@ -1,0 +1,11 @@
+[Unit]
+Description=Notify RemI operator of a failed backup
+[Service]
+Type=oneshot
+User=remi-monitor
+WorkingDirectory=/srv/remi/current
+EnvironmentFile=/etc/remi/monitor.env
+ExecStart=/srv/remi/venv/bin/python ops/probe.py --backup-failed
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true

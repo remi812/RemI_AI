@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Учебный маршрут · RemI AI</title>
+<link rel="stylesheet" href="/static/styles.css"><link rel="stylesheet" href="/static/derivatives.css">
+<script defer src="/static/map-layout.js"></script><script defer src="/static/skill-map.js"></script><script defer src="/static/learn.js"></script><script defer src="/static/skill-dialog.js"></script><link rel="stylesheet" href="/static/study-space.css"></head>
+<body><header class="topbar"><a class="brand" href="/"><span class="brand-icon">✳</span> RemI <span class="brand-ai">AI</span></a>
+<a href="/profile" class="account-chip">◉ Личный кабинет</a><span class="prototype" id="identity">Учебный пилот</span><button id="logout" class="secondary-button" hidden>Выйти</button></header>
+<main class="pilot-content"><a class="intro-link" href="/">← К дисциплинам</a><h1 id="title">Учебный маршрут</h1>
+<p id="synthetic" class="demo-notice" hidden>Это тренировочный стенд. Используйте вымышленный профиль. Решения о допуске здесь учебные.</p><p id="notice" class="demo-notice" hidden></p><p role="alert" id="error" tabindex="-1"></p><button id="retry-page" class="secondary-button" hidden>Повторить загрузку</button>
+<section class="pilot-card" id="auth" hidden><h2>Твой профиль</h2><p>Сохраним ответы, карту навыков и следующий шаг. После входа можно продолжить с места остановки.</p>
+<form id="credentials"><label>Почта <input required name="email" type="email" autocomplete="email"></label>
+<label>Пароль <input required name="password" type="password" minlength="8" maxlength="256" autocomplete="current-password"></label>
+<label>Псевдоним для регистрации <input name="alias" maxlength="100" autocomplete="nickname"></label>
+<button class="primary-button" value="login">Войти</button><button class="secondary-button" value="register">Создать профиль</button></form>
+<p><a href="/profile#login">Восстановить пароль</a> · <a href="/profile#privacy">Хранение данных и поддержка</a></p></section>
+<a id="origin-map" class="route-jump" hidden></a>
+<section id="actions" class="pilot-card" hidden><button id="start" class="primary-button">Начать диагностику</button>
+<button id="moderate" class="secondary-button" hidden>Кабинет модератора</button></section>
+<section class="pilot-card" id="review" hidden><h2>Модерация</h2><label>Поиск по названию или навыку <input id="review-search" type="search"></label>
+<label>Тема <select id="review-scope"><option value="route">Навыки текущей карты</option><option value="all">Все темы</option></select></label>
+<label>Фаза <select id="review-phase"><option value="">Все фазы и материалы</option><option value="initial">Вступительные</option><option value="retake">Повторные</option><option value="orientation">Вводные по дисциплине</option><option value="sections">Материалы</option></select></label>
+<label>Статус <select id="review-status"><option value="">Все статусы</option><option value="pending">Ожидает решения</option><option value="approved">Допущено</option><option value="rejected">Отклонено</option></select></label>
+<p id="review-count" role="status"></p><label>Материалы и задания <select id="review-list"></select></label><div id="review-detail"></div>
+<label>Комментарий <input id="review-note" maxlength="1000"></label><div id="decisions"></div><h3>Карта текущей темы</h3><p>Проверьте узлы и список связей перед решением.</p><p id="graph-latest"></p><label>Комментарий к карте или связи <input id="graph-note" maxlength="1000" placeholder="Связь, основание решения и что проверить"></label><div id="graph-decisions"></div></section>
+<section id="quiz" class="pilot-card" hidden><h2 id="quiz-title">Диагностика</h2>
+<form id="answer-form"><fieldset class="pilot-question"><legend id="prompt" tabindex="-1"></legend><div id="answers"></div></fieldset>
+<button class="primary-button">Проверить ответ</button></form><p id="feedback" tabindex="-1" role="status"></p>
+<button id="continue" class="primary-button" hidden>Дальше →</button> <button id="stop" class="secondary-button">Завершить проверку</button></section>
+<section id="map-section" class="pilot-card" hidden><h2 id="map-title" tabindex="-1">Предварительная карта</h2>
+<div id="next-box" class="study-next" hidden>
+<div id="change-box" hidden><h3>После повторной проверки</h3><p id="change-skill"></p><p id="change-result"></p></div>
+<h3 id="step-heading">Следующий шаг</h3><p id="next-text"></p><p id="step-path" hidden></p>
+<div id="step-resources" class="resource-list"></div><p id="step-mode" role="status"></p>
+<button class="suggestion-button" id="next-skill">Открыть подтему →</button>
+<a id="next-route" class="route-jump" hidden></a>
+</div>
+<div class="map-overflow"><div id="graph" class="graph"></div></div>
+</section>
+<section id="history-box" class="pilot-card" hidden><h2>История проверок</h2><div id="history"></div></section>
+</main></body></html>
+

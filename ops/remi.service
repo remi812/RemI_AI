@@ -1,0 +1,18 @@
+[Unit]
+Description=RemI AI
+After=network-online.target
+[Service]
+User=remi
+Group=remi
+WorkingDirectory=/srv/remi/current
+EnvironmentFile=/etc/remi/web.env
+ExecStart=/srv/remi/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8029 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target
